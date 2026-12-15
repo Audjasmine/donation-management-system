@@ -1,0 +1,117 @@
+# ==============================================================
+# Donation Management System
+#   donation-backend/   Java 21, Spring Boot, Maven
+#   donation-frontend/  React, Vite, Node.js
+#
+# Patterns apply at any depth unless they start with "/".
+# ==============================================================
+
+# ---------- Secrets and local configuration ----------
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.local
+
+# Spring Boot overrides for one machine only
+application-local.properties
+application-local.yml
+application-local.yaml
+
+# Private keys and keystores
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+
+# ---------- Backend: Java, Maven, Spring Boot ----------
+target/
+build/
+*.class
+HELP.md
+
+# Keep source folders that happen to be named "target" or "build"
+!**/src/**/target/
+!**/src/**/build/
+
+# Keep the Maven wrapper: mvnw needs it locally and in GitHub Actions
+!**/.mvn/wrapper/**
+
+# ---------- Frontend: Node, React, Vite ----------
+node_modules/
+dist/
+dist-ssr/
+coverage/
+.vite/
+.eslintcache
+*.tsbuildinfo
+
+# ---------- Logs and temporary files ----------
+logs/
+!**/src/**/logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+*.tmp
+*.temp
+*.bak
+*.pid
+
+# ---------- IDEs and editors ----------
+# VS Code (shared extension recommendations stay trackable)
+**/.vscode/*
+!**/.vscode/extensions.json
+
+# IntelliJ IDEA
+.idea/
+*.iws
+*.iml
+*.ipr
+
+# Eclipse and Spring Tool Suite
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings/
+.springBeans
+.sts4-cache/
+
+# NetBeans
+**/nbproject/private/
+nbbuild/
+nbdist/
+.nb-gradle/
+
+# Visual Studio
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+# Vim swap files and editor backups
+*.sw?
+*~
+
+# Claude Code personal settings
+**/.claude/settings.local.json
+
+# ---------- Operating system files ----------
+# macOS
+.DS_Store
+._*
+
+# Windows
+Thumbs.db
+ehthumbs.db
+[Dd]esktop.ini
+$RECYCLE.BIN/
+
+# Linux
+.directory
+.Trash-*
