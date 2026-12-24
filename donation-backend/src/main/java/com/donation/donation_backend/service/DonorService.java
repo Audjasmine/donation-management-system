@@ -2,6 +2,7 @@
 package com.donation.donation_backend.service;
 
 import com.donation.donation_backend.model.Donor;
+import com.donation.donation_backend.exception.DonorNotFoundException;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -27,7 +28,9 @@ public class DonorService {
         return donors.stream()
                 .filter(donor -> donor.id().equals(id))
                 .findFirst()
-                .orElseThrow(() -> new RuntimeException("Donor not found"));
+                .orElseThrow(() -> new DonorNotFoundException(
+                        "Donor with ID " + id + " not found"
+                ));
     }
 
     public Donor createDonor(Donor donor) {
@@ -57,14 +60,20 @@ public class DonorService {
             }
         }
 
-        throw new RuntimeException("Donor not found");
+        throw new DonorNotFoundException(
+                "Donor with ID " + id + " not found"
+        );
     }
 
     public void deleteDonor(Long id) {
-        boolean removed = donors.removeIf(donor -> donor.id().equals(id));
+        boolean removed = donors.removeIf(
+                donor -> donor.id().equals(id)
+        );
 
         if (!removed) {
-            throw new RuntimeException("Donor not found");
+            throw new DonorNotFoundException(
+                    "Donor with ID " + id + " not found"
+            );
         }
     }
 }
